@@ -1,17 +1,17 @@
-// utils/db.js
-import mysql from 'mysql2/promise';
+import mysql from "mysql2/promise";
 
 let pool;
 
+if (!pool) {
+  pool = mysql.createPool({
+    host: "db4free.net",
+    user: "aman9110",
+    password: "aman@9110",
+    database: "school__db",
+    port: 3306,
+  });
+}
+
 export async function getConnection() {
-  if (!pool) {
-    pool = mysql.createPool({
-      host: 'localhost',
-      user: 'root',
-      password: 'pass9110',
-      database: 'school_db',
-      connectionLimit: 10,
-    });
-  }
   return pool;
 }
